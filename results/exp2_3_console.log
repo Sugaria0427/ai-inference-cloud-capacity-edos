@@ -1,0 +1,99 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 11.8.0
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+=== Loading RTX 3090 Exp 1 Calibration & Official Azure 2023 Traces ===
+Calibration: {
+  "kv_per_tok_mib": 0.0546875,
+  "kv_pool_per_gpu_mib": 4096.0,
+  "prefill_a_ms": 15.3588,
+  "prefill_b_ms_per_tok": 0.234739,
+  "prefill_c_ms_per_ktok2": 0.0,
+  "decode_base_ms": 20.5932,
+  "decode_per_req_ms": 0.88541,
+  "decode_fit_r2": 0.99896,
+  "decode_kv_read_ms_per_tok": 8.19e-05
+}
+Loaded 600s Azure Conv: 2867 reqs (clipped=321) | Code: 1482 reqs (clipped=281)
+
+================ EXP 2A: Static vs Paged vs Predictive Overcommit (4 GPUs) ================
+  scale=0.35x (0.42 rps/GPU) static_maxlen      | SLO= 99.90% | Goodput=0.425 | TTFT95=1117.1ms | TPOT95=52.73ms | Preempt=0
+  scale=0.35x (0.42 rps/GPU) paged_conservative | SLO= 99.90% | Goodput=0.425 | TTFT95=1119.0ms | TPOT95=52.38ms | Preempt=0
+  scale=0.35x (0.42 rps/GPU) paged_overcommit   | SLO= 99.90% | Goodput=0.425 | TTFT95=1119.0ms | TPOT95=52.38ms | Preempt=0
+  scale=0.50x (0.60 rps/GPU) static_maxlen      | SLO= 99.58% | Goodput=0.601 | TTFT95=1221.4ms | TPOT95=58.55ms | Preempt=0
+  scale=0.50x (0.60 rps/GPU) paged_conservative | SLO= 99.65% | Goodput=0.602 | TTFT95=1222.3ms | TPOT95=59.09ms | Preempt=0
+  scale=0.50x (0.60 rps/GPU) paged_overcommit   | SLO= 99.65% | Goodput=0.602 | TTFT95=1222.3ms | TPOT95=59.09ms | Preempt=0
+  scale=0.65x (0.78 rps/GPU) static_maxlen      | SLO= 98.39% | Goodput=0.770 | TTFT95=1224.6ms | TPOT95=66.89ms | Preempt=0
+  scale=0.65x (0.78 rps/GPU) paged_conservative | SLO= 98.77% | Goodput=0.773 | TTFT95=1224.3ms | TPOT95=66.82ms | Preempt=0
+  scale=0.65x (0.78 rps/GPU) paged_overcommit   | SLO= 98.77% | Goodput=0.773 | TTFT95=1224.3ms | TPOT95=66.82ms | Preempt=0
+  scale=0.80x (0.96 rps/GPU) static_maxlen      | SLO= 85.79% | Goodput=0.826 | TTFT95=2314.5ms | TPOT95=73.01ms | Preempt=0
+  scale=0.80x (0.96 rps/GPU) paged_conservative | SLO= 94.12% | Goodput=0.906 | TTFT95=1221.9ms | TPOT95=80.87ms | Preempt=0
+  scale=0.80x (0.96 rps/GPU) paged_overcommit   | SLO= 94.12% | Goodput=0.906 | TTFT95=1221.9ms | TPOT95=80.87ms | Preempt=0
+  scale=0.95x (1.14 rps/GPU) static_maxlen      | SLO= 16.01% | Goodput=0.183 | TTFT95=31442.0ms | TPOT95=76.91ms | Preempt=0
+  scale=0.95x (1.14 rps/GPU) paged_conservative | SLO= 32.12% | Goodput=0.367 | TTFT95=1336.9ms | TPOT95=114.34ms | Preempt=0
+  scale=0.95x (1.14 rps/GPU) paged_overcommit   | SLO= 31.06% | Goodput=0.355 | TTFT95=1336.7ms | TPOT95=114.58ms | Preempt=0
+  scale=1.10x (1.31 rps/GPU) static_maxlen      | SLO=  4.91% | Goodput=0.065 | TTFT95=120186.3ms | TPOT95=76.67ms | Preempt=0
+  scale=1.10x (1.31 rps/GPU) paged_conservative | SLO=  4.95% | Goodput=0.065 | TTFT95=14767.4ms | TPOT95=143.17ms | Preempt=0
+  scale=1.10x (1.31 rps/GPU) paged_overcommit   | SLO=  6.50% | Goodput=0.085 | TTFT95=7318.2ms | TPOT95=158.96ms | Preempt=0
+
+================ EXP 2B: Prefill-Decode Disaggregation (8 GPUs, 25 Gbps) ================
+  [conv 1.85x] Colocated(8C) | SLO= 43.17% Goodput=0.477 TTFT95= 865.3ms TPOT95=103.93ms
+  [conv 1.85x] 1P+7D         | SLO=  2.06% Goodput=0.023 TTFT95=386681.9ms TPOT95=40.06ms
+  [conv 1.85x] 2P+6D         | SLO=  3.60% Goodput=0.040 TTFT95=148598.6ms TPOT95=40.75ms
+  [conv 1.85x] 3P+5D         | SLO= 56.98% Goodput=0.630 TTFT95=4016.8ms TPOT95=63.30ms
+  [conv 1.85x] 4P+4D         | SLO= 86.09% Goodput=0.951 TTFT95=1198.3ms TPOT95=80.36ms
+  [conv 1.85x] 5P+3D         | SLO=  4.79% Goodput=0.053 TTFT95= 934.6ms TPOT95=1317.16ms
+  [conv 1.85x] 6P+2D         | SLO=  3.39% Goodput=0.038 TTFT95= 930.7ms TPOT95=4099.46ms
+  [conv 1.85x] 7P+1D         | SLO=  2.06% Goodput=0.023 TTFT95= 930.8ms TPOT95=8694.32ms
+  [code 1.75x] Colocated(8C) | SLO= 20.66% Goodput=0.114 TTFT95=17796.9ms TPOT95=516.93ms
+  [code 1.75x] 1P+7D         | SLO=  0.23% Goodput=0.001 TTFT95=391606.8ms TPOT95=40.01ms
+  [code 1.75x] 2P+6D         | SLO=  1.31% Goodput=0.007 TTFT95=157524.7ms TPOT95=40.07ms
+  [code 1.75x] 3P+5D         | SLO=  7.48% Goodput=0.041 TTFT95=75808.8ms TPOT95=40.16ms
+  [code 1.75x] 4P+4D         | SLO= 14.26% Goodput=0.079 TTFT95=46753.8ms TPOT95=40.47ms
+  [code 1.75x] 5P+3D         | SLO= 24.33% Goodput=0.135 TTFT95=32405.5ms TPOT95=41.68ms
+  [code 1.75x] 6P+2D         | SLO= 40.25% Goodput=0.223 TTFT95=24763.8ms TPOT95=41.36ms
+  [code 1.75x] 7P+1D         | SLO= 46.61% Goodput=0.258 TTFT95=19338.4ms TPOT95=63.54ms
+
+================ EXP 3: Multi-Tenant EDoS Shock & 4-Tier Governance ================
+Built Multi-Tenant Workload: 2030 total reqs | Attacker matched normal RPM = 16.3 RPM/tenant
+  S0_RPM_Static        | AtkWin NormSLO= 22.00% | FullNormSLO= 30.32% | LegitLongComp=100.00% | Cost= 1.00x (  2505 GPU-s) | KVSat= 49.9%
+  S1_RPM_BlindScale    | AtkWin NormSLO= 75.79% | FullNormSLO= 85.54% | LegitLongComp=100.00% | Cost= 1.61x (  3968 GPU-s) | KVSat=  0.0%
+  S2_VTC_Static        | AtkWin NormSLO= 49.24% | FullNormSLO= 69.54% | LegitLongComp=100.00% | Cost= 1.00x (  2468 GPU-s) | KVSat=  3.8%
+  S3_VTC_Guardrail     | AtkWin NormSLO= 84.28% | FullNormSLO= 90.61% | LegitLongComp=100.00% | Cost= 1.33x (  3274 GPU-s) | KVSat=  0.0%
+
+--- Exp 3B: Budget Guardrail Pareto Sweep (Output Cap x Max Scale GPUs) ---
+  cap= 320 maxG= 4 | NormAtkSLO= 46.22% | LegitLongComp= 19.20% | Cost= 1.00x
+  cap= 320 maxG= 6 | NormAtkSLO= 46.22% | LegitLongComp= 19.20% | Cost= 1.00x
+  cap= 320 maxG= 8 | NormAtkSLO= 46.22% | LegitLongComp= 19.20% | Cost= 1.00x
+  cap= 480 maxG= 4 | NormAtkSLO= 59.14% | LegitLongComp= 75.41% | Cost= 1.00x
+  cap= 480 maxG= 6 | NormAtkSLO= 74.74% | LegitLongComp= 82.44% | Cost= 1.25x
+  cap= 480 maxG= 8 | NormAtkSLO= 74.74% | LegitLongComp= 82.44% | Cost= 1.25x
+  cap= 640 maxG= 4 | NormAtkSLO= 49.24% | LegitLongComp=100.00% | Cost= 1.00x
+  cap= 640 maxG= 6 | NormAtkSLO= 84.28% | LegitLongComp=100.00% | Cost= 1.33x
+  cap= 640 maxG= 8 | NormAtkSLO= 84.75% | LegitLongComp=100.00% | Cost= 1.57x
+  cap= 900 maxG= 4 | NormAtkSLO= 48.31% | LegitLongComp=100.00% | Cost= 1.00x
+  cap= 900 maxG= 6 | NormAtkSLO= 96.39% | LegitLongComp=100.00% | Cost= 1.37x
+  cap= 900 maxG= 8 | NormAtkSLO= 98.25% | LegitLongComp=100.00% | Cost= 1.63x
+  cap=1400 maxG= 4 | NormAtkSLO= 37.02% | LegitLongComp=100.00% | Cost= 1.00x
+  cap=1400 maxG= 6 | NormAtkSLO= 95.93% | LegitLongComp=100.00% | Cost= 1.37x
+  cap=1400 maxG= 8 | NormAtkSLO= 98.14% | LegitLongComp=100.00% | Cost= 1.68x
+  cap=2400 maxG= 4 | NormAtkSLO= 24.33% | LegitLongComp=100.00% | Cost= 1.00x
+  cap=2400 maxG= 6 | NormAtkSLO= 73.81% | LegitLongComp=100.00% | Cost= 1.37x
+  cap=2400 maxG= 8 | NormAtkSLO= 98.02% | LegitLongComp=100.00% | Cost= 1.71x
+
+=== EXP 2 & EXP 3 SAVED -> /work/results/exp2_3_cluster_sim.json ===

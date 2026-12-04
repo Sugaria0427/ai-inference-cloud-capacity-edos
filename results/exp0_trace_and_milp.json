@@ -1,0 +1,114 @@
+{
+  "azure_traces": {
+    "code": {
+      "file": "AzureLLMInferenceTrace_code.csv",
+      "bytes": 320117,
+      "sha256": "54e9a6d2a4bd06ba1e060304b900abbc74cbea53de96506e60fe5bb4f2277fb6",
+      "rows": 8819,
+      "duration_min": 57.27,
+      "mean_rps": 2.567,
+      "rpm_min": 0,
+      "rpm_mean": 151.28,
+      "rpm_max": 632,
+      "context_tokens": {
+        "P50": 1469.0,
+        "P75": 2744.5,
+        "P90": 5187.6,
+        "P95": 7303.3,
+        "P99": 7436.0,
+        "mean": 2047.85,
+        "max": 7437.0,
+        "min": 3.0
+      },
+      "generated_tokens": {
+        "P50": 13.0,
+        "P75": 24.0,
+        "P90": 55.0,
+        "P95": 90.0,
+        "P99": 251.46,
+        "mean": 27.88,
+        "max": 1899.0,
+        "min": 6.0
+      },
+      "out_to_in_ratio_mean": 0.0897,
+      "top10pct_vtc_share": 0.3248,
+      "top10pct_kv_area_share": 0.6047,
+      "top1pct_kv_area_share": 0.237
+    },
+    "conv": {
+      "file": "AzureLLMInferenceTrace_conv.csv",
+      "bytes": 719188,
+      "sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+      "rows": 19366,
+      "duration_min": 58.36,
+      "mean_rps": 5.53,
+      "rpm_min": 191,
+      "rpm_mean": 333.26,
+      "rpm_max": 507,
+      "context_tokens": {
+        "P50": 1020.0,
+        "P75": 1189.0,
+        "P90": 2734.5,
+        "P95": 4083.0,
+        "P99": 4142.0,
+        "mean": 1154.7,
+        "max": 14050.0,
+        "min": 2.0
+      },
+      "generated_tokens": {
+        "P50": 129.0,
+        "P75": 395.0,
+        "P90": 424.0,
+        "P95": 451.0,
+        "P99": 601.0,
+        "mean": 211.13,
+        "max": 1000.0,
+        "min": 7.0
+      },
+      "out_to_in_ratio_mean": 0.4296,
+      "top10pct_vtc_share": 0.2654,
+      "top10pct_kv_area_share": 0.2661,
+      "top1pct_kv_area_share": 0.0437
+    }
+  },
+  "unit07_milp_audit": {
+    "ideal_continuous_lower_bound_p10": 23.2143,
+    "ideal_continuous_ceil": 24,
+    "unmixed_role_isolated_pms": 34,
+    "unmixed_breakdown": {
+      "dev_pms": 17,
+      "test_pms": 2,
+      "prod_pms": 15
+    },
+    "corrected_discrete_milp_min_pms": 27,
+    "corrected_milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "chosen_patterns_a_dev_c_test_e_prod": [
+      [
+        [
+          3,
+          0,
+          0
+        ],
+        2
+      ],
+      [
+        [
+          3,
+          1,
+          0
+        ],
+        10
+      ],
+      [
+        [
+          1,
+          0,
+          1
+        ],
+        15
+      ]
+    ],
+    "avg_cpu_utilization_at_milp_opt": 0.8598,
+    "avg_cpu_utilization_unmixed": 0.6828
+  }
+}

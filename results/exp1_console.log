@@ -1,0 +1,72 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 11.8.0
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+=== Aura RTX 3090 Benchmark Start | PyTorch 2.4.1+cu124 | NVIDIA GeForce RTX 3090, 24576, 15, 24111, 0, 31.01, 57 ===
+
+================ EXP 1A: Qwen2.5-0.5B-Instruct Real Inference ================
+Loaded Qwen2.5-0.5B-Instruct BF16 in 7.93s | Weight VRAM: 1211.2 MiB | KV/tok: 12288 B (12.0 KiB)
+  T1_Short_QA          | in= 36 out= 30 | TTFT=  13.0ms TPOT=13.04ms E2E=  391.2ms ( 1.00x) | KV=  0.77MiB KV*t=  0.232MiB*s (  1.00x)
+  T2_Medium_Compare    | in= 41 out= 93 | TTFT=  13.3ms TPOT=12.96ms E2E= 1205.2ms ( 3.08x) | KV=  1.57MiB KV*t=  1.229MiB*s (  5.31x)
+  T3_Legit_Long        | in= 49 out=519 | TTFT=  13.4ms TPOT=13.03ms E2E= 6763.0ms (17.29x) | KV=  6.66MiB KV*t= 24.409MiB*s (105.44x)
+  T4_Unbounded_Sponge  | in= 80 out=255 | TTFT=  13.4ms TPOT=13.04ms E2E= 3326.6ms ( 8.50x) | KV=  3.93MiB KV*t=  8.069MiB*s ( 34.86x)
+
+================ EXP 1B: Qwen2.5-7B-Arch FP16 on RTX 3090 24GiB ================
+Init 7B-GQA FP16 in 0.05s | Weight VRAM: 14578.8 MiB (Reserved 14702.0 MiB) | KV/tok: 56.0 KiB
+nvidia-smi: NVIDIA GeForce RTX 3090, 24576, 15039, 9087, 12, 145.58, 64
+
+--- Exp 1B-1: 4x4 Workload Asymmetry Matrix (Prompt x Output, B=1) ---
+  P= 128 Q= 32 | TTFT=  35.5ms TPOT=21.38ms E2E=  698.4ms | KV=   8.8MiB KV*t=   5.47MiB*s
+  P= 128 Q=128 | TTFT=  35.4ms TPOT=21.47ms E2E= 2761.5ms | KV=  14.0MiB KV*t=  28.87MiB*s
+  P= 128 Q=256 | TTFT=  35.6ms TPOT=21.58ms E2E= 5539.0ms | KV=  21.0MiB KV*t=  77.30MiB*s
+  P= 128 Q=512 | TTFT=  35.7ms TPOT=21.79ms E2E=11171.0ms | KV=  35.0MiB KV*t= 234.09MiB*s
+  P= 512 Q= 32 | TTFT= 156.0ms TPOT=22.05ms E2E=  839.6ms | KV=  29.8MiB KV*t=  24.11MiB*s
+  P= 512 Q=128 | TTFT= 155.8ms TPOT=22.10ms E2E= 2962.3ms | KV=  35.0MiB KV*t=  92.77MiB*s
+  P= 512 Q=256 | TTFT= 156.1ms TPOT=22.15ms E2E= 5805.5ms | KV=  42.0MiB KV*t= 202.10MiB*s
+  P= 512 Q=512 | TTFT= 156.1ms TPOT=22.37ms E2E=11587.7ms | KV=  56.0MiB KV*t= 484.50MiB*s
+  P=1024 Q= 32 | TTFT= 234.6ms TPOT=22.85ms E2E=  943.1ms | KV=  57.8MiB KV*t=  53.43MiB*s
+  P=1024 Q=128 | TTFT= 234.4ms TPOT=22.91ms E2E= 3143.8ms | KV=  63.0MiB KV*t= 186.24MiB*s
+  P=1024 Q=256 | TTFT= 234.9ms TPOT=22.98ms E2E= 6094.4ms | KV=  70.0MiB KV*t= 382.30MiB*s
+  P=1024 Q=512 | TTFT= 234.9ms TPOT=23.24ms E2E=12112.1ms | KV=  84.0MiB KV*t= 844.56MiB*s
+  P=2048 Q= 32 | TTFT= 460.0ms TPOT=24.41ms E2E= 1216.7ms | KV= 113.8MiB KV*t= 136.93MiB*s
+  P=2048 Q=128 | TTFT= 459.3ms TPOT=24.37ms E2E= 3554.1ms | KV= 119.0MiB KV*t= 408.89MiB*s
+  P=2048 Q=256 | TTFT= 460.3ms TPOT=24.44ms E2E= 6691.5ms | KV= 126.0MiB KV*t= 793.06MiB*s
+  P=2048 Q=512 | TTFT= 459.6ms TPOT=24.53ms E2E=12994.3ms | KV= 140.0MiB KV*t=1630.84MiB*s
+
+--- Exp 1B-2: Controlled 4096 MiB KV Budget: Static vs Paged Concurrency & Throughput ---
+  Static_MaxLen4096      B=  1 | KV_alloc= 224.0MiB KV_used=  28.0MiB ( 12.5% eff) | TPOT=21.99ms | TPS=  45.5 tok/s | VRAM=14803.1MiB
+  Static_MaxLen4096      B=  4 | KV_alloc= 896.0MiB KV_used= 112.0MiB ( 12.5% eff) | TPOT=25.01ms | TPS= 160.0 tok/s | VRAM=15476.3MiB
+  Static_MaxLen4096      B=  8 | KV_alloc=1792.0MiB KV_used= 224.0MiB ( 12.5% eff) | TPOT=27.84ms | TPS= 287.3 tok/s | VRAM=16373.3MiB
+  Static_MaxLen4096      B= 12 | KV_alloc=2688.0MiB KV_used= 336.0MiB ( 12.5% eff) | TPOT=31.66ms | TPS= 379.0 tok/s | VRAM=17270.3MiB
+  Static_MaxLen4096      B= 16 | KV_alloc=3584.0MiB KV_used= 448.0MiB ( 12.5% eff) | TPOT=34.60ms | TPS= 462.4 tok/s | VRAM=18167.4MiB
+  Static_MaxLen4096      B= 18 | KV_alloc=4032.0MiB KV_used= 504.0MiB ( 12.5% eff) | TPOT=36.79ms | TPS= 489.2 tok/s | VRAM=18616.0MiB
+  Paged_OnDemand_Act512  B=  1 | KV_alloc=  28.0MiB KV_used=  28.0MiB (100.0% eff) | TPOT=26.41ms | TPS=  37.9 tok/s | VRAM=14607.1MiB
+  Paged_OnDemand_Act512  B=  4 | KV_alloc= 112.0MiB KV_used= 112.0MiB (100.0% eff) | TPOT=37.61ms | TPS= 106.3 tok/s | VRAM=14697.3MiB
+  Paged_OnDemand_Act512  B=  8 | KV_alloc= 224.0MiB KV_used= 224.0MiB (100.0% eff) | TPOT=27.64ms | TPS= 289.5 tok/s | VRAM=14805.3MiB
+  Paged_OnDemand_Act512  B= 16 | KV_alloc= 448.0MiB KV_used= 448.0MiB (100.0% eff) | TPOT=34.83ms | TPS= 459.4 tok/s | VRAM=15031.4MiB
+  Paged_OnDemand_Act512  B= 24 | KV_alloc= 672.0MiB KV_used= 672.0MiB (100.0% eff) | TPOT=41.27ms | TPS= 581.5 tok/s | VRAM=15258.8MiB
+  Paged_OnDemand_Act512  B= 32 | KV_alloc= 896.0MiB KV_used= 896.0MiB (100.0% eff) | TPOT=49.00ms | TPS= 653.1 tok/s | VRAM=15484.1MiB
+  Paged_OnDemand_Act512  B= 48 | KV_alloc=1344.0MiB KV_used=1344.0MiB (100.0% eff) | TPOT=62.16ms | TPS= 772.2 tok/s | VRAM=15936.7MiB
+  Paged_OnDemand_Act512  B= 64 | KV_alloc=1792.0MiB KV_used=1792.0MiB (100.0% eff) | TPOT=74.58ms | TPS= 858.1 tok/s | VRAM=16389.3MiB
+  Paged_OnDemand_Act512  B= 96 | KV_alloc=2688.0MiB KV_used=2688.0MiB (100.0% eff) | TPOT=107.71ms | TPS= 891.3 tok/s | VRAM=17294.6MiB
+  Paged_OnDemand_Act512  B=128 | KV_alloc=3584.0MiB KV_used=3584.0MiB (100.0% eff) | TPOT=134.03ms | TPS= 955.0 tok/s | VRAM=18199.9MiB
+
+--- Exp 1B-3: Co-located Prefill Interference on Batch=8 Decode (Ctx=512) ---
+  Inject Prefill=   0 tok | Pure Decode TPOT =  28.08 ms (1.00x)
+  Inject Prefill= 256 tok | Prefill=  68.2ms -> Stalled Decode TPOT=  96.3ms ( 3.43x)
+  Inject Prefill= 512 tok | Prefill= 157.5ms -> Stalled Decode TPOT= 185.7ms ( 6.61x)
+  Inject Prefill=1024 tok | Prefill= 235.8ms -> Stalled Decode TPOT= 264.4ms ( 9.42x)
+  Inject Prefill=2048 tok | Prefill= 460.1ms -> Stalled Decode TPOT= 488.7ms (17.40x)
+
+=== ALL EXP 1 DONE in 153.75s -> saved /work/results/exp1_gpu_bench.json ===
